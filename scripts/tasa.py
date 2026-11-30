@@ -24,13 +24,18 @@ except Exception as e:
 
 try:
     html = get("https://www.bcv.org.ve/", insecure=True)
-    m = re.search(r'id="dolar".*?<strong>\s*([\d.,]+)\s*</strong>', html, re.S)
-    f = re.search(r'date-display-single[^>]*content="([^"]+)"', html)
+    m = (re.search(r'id="dolar".*?<strong>\s*([\d.,]+)\s*</strong>', html, re.S)
+         or re.search(r'USD\s*</span>.*?<strong>\s*([\d.,]+)\s*</strong>', html, re.S))
+    f = (re.search(r'date-display-single[^>]*content="([^"]+)"', html)
+         or re.search(r'content="(\d{4}-\d{2}-\d{2}T[^"]+)"', html))
     if m and f:
         v = float(m.group(1).replace(".", "").replace(",", "."))
         fuentes.append(("bcv", v, f.group(1)))
     else:
-        print("BCV: no se encontró la tasa en la página")
+        i = html.find("USD")
+        print("BCV: no se encontró la tasa en la página;", len(html), "caracteres;",
+              "dolar" in html, "date-display" in html)
+        print("Trozo:", re.sub(r"\s+", " ", html[max(0, i - 600):i + 600])[:1500])
 except Exception as e:
     print("BCV falló:", e)
 
