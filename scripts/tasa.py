@@ -24,10 +24,9 @@ except Exception as e:
 
 try:
     html = get("https://www.bcv.org.ve/", insecure=True)
-    m = (re.search(r'id="dolar".*?<strong>\s*([\d.,]+)\s*</strong>', html, re.S)
-         or re.search(r'USD\s*</span>.*?<strong>\s*([\d.,]+)\s*</strong>', html, re.S))
-    f = (re.search(r'date-display-single[^>]*content="([^"]+)"', html)
-         or re.search(r'content="(\d{4}-\d{2}-\d{2}T[^"]+)"', html))
+    m = re.search(r'id="dolar".*?<strong[^>]*>\s*([\d.,]+)\s*</strong>', html, re.S)
+    tag = re.search(r'<span[^>]*date-display-single[^>]*>', html)
+    f = tag and re.search(r'content="([^"]+)"', tag.group(0))
     if m and f:
         v = float(m.group(1).replace(".", "").replace(",", "."))
         fuentes.append(("bcv", v, f.group(1)))
