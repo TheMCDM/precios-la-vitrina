@@ -48,6 +48,30 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,9vw,40px);lin
 .price.reg .amt{color:var(--sakura)} .price.div .amt{color:var(--mint)}
 .price.single{grid-column:1 / -1}
 .note{font-size:13px;color:var(--muted);margin:0}
+/* pedido por WhatsApp */
+.add{appearance:none;border:2px solid var(--sakura);background:transparent;color:var(--sakura);font:700 16px var(--body);border-radius:14px;padding:12px 16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.add.on{background:var(--sakura);color:#fff}
+.list li{grid-template-columns:1fr auto auto}
+.list .plus{grid-row:1 / span 2;grid-column:3;align-self:center;appearance:none;border:2px solid var(--sakura);background:transparent;color:var(--sakura);width:38px;height:38px;border-radius:50%;font:700 22px/1 var(--body);cursor:pointer;padding:0}
+.list .plus.on{background:var(--sakura);color:#fff}
+.cartbar{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%);z-index:20}
+.cartbar .btn{max-width:520px;margin:0 auto;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.cart{position:fixed;inset:0;background:rgba(20,16,30,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+.sheet h2{font-family:var(--display);font-weight:400;font-size:22px;margin:0;display:flex;justify-content:space-between;align-items:center}
+.sheet .x{appearance:none;border:0;background:var(--sakura-soft);color:var(--sakura);width:36px;height:36px;border-radius:50%;font:700 20px/1 var(--body);cursor:pointer}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.items li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.items .n{font-weight:700;font-size:15px}
+.items .m{font-size:12px;color:var(--muted)}
+.items .q{grid-row:1 / span 2;grid-column:2;align-self:center;display:flex;align-items:center;gap:8px;font-weight:700}
+.items .q button{appearance:none;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:32px;height:32px;border-radius:50%;font:700 18px/1 var(--body);cursor:pointer;padding:0}
+.tot{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:17px}
+.tot small{font-weight:500;font-size:13px;color:var(--muted)}
+.tot .dv{color:var(--mint)}
+.wa{background:#1fa855}
+.vaciar{appearance:none;border:0;background:none;color:var(--muted);text-decoration:underline;font:500 14px var(--body);cursor:pointer;align-self:center}
+body.hascart .wrap{padding-bottom:110px}
 /* catálogo */
 .cat h2{font-family:var(--display);font-weight:400;font-size:18px;margin:0 0 8px}
 .list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -112,6 +136,21 @@ footer{font-size:12px;color:var(--muted);text-align:center}
   <div id="reader"></div>
 </div>
 
+<div class="cartbar" id="cartbar" hidden>
+  <button class="btn" id="verPedido" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg><span id="cartTxt">Mi pedido</span></button>
+</div>
+<div class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="sheet">
+    <h2><span id="cartTitle">Mi pedido</span><button class="x" id="cerrar" type="button" aria-label="Cerrar">×</button></h2>
+    <ul class="items" id="items"></ul>
+    <div class="tot" id="tot"></div>
+    <input class="search" id="cliente" type="text" placeholder="Tu nombre (opcional)" autocomplete="name">
+    <button class="btn wa" id="enviar" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>Enviar pedido por WhatsApp</button>
+    <p class="note">Pedido sujeto a disponibilidad. Te respondemos por WhatsApp para confirmar existencia, total y forma de pago.</p>
+    <button class="vaciar" id="vaciar" type="button">Vaciar pedido</button>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script>
 let P = [];
@@ -138,7 +177,10 @@ function show(p){
   const bs = bsOf(p);
   const bsBox = bs ? `<div class="price bs"><span class="lbl">En bolívares (BCV)</span><span class="amt">${fmtBs(bs)}</span></div>` : "";
   t.innerHTML = `<h2 class="tag-name"></h2><p class="tag-meta"></p><div class="prices">${div}${bsBox}</div>
-    <p class="note">${p[4] != null ? "Pagando en divisas ahorras " + fmt(p[3]-p[4]) + "." : "Precio único."}</p>`;
+    <p class="note">${p[4] != null ? "Pagando en divisas ahorras " + fmt(p[3]-p[4]) + "." : "Precio único."}</p>
+    <button class="add" type="button" id="addTag"></button>`;
+  paintAdd(p);
+  $("addTag").onclick = () => { addToCart(p); };
   t.querySelector(".tag-name").textContent = p[0];
   t.querySelector(".tag-meta").textContent = p[2] + (p[5] ? " · " + p[5] : "") + (p[1] ? " · " + p[1].split("|")[0] : "");
   t.style.animation = "none"; t.offsetHeight; t.style.animation = "";
@@ -152,6 +194,11 @@ function renderList(items){
     li.innerHTML = `<span class="n"></span><span class="c"></span><span class="p">${fmt(p[3])}${p[4]!=null?`<small>${fmt(p[4])} divisas</small>`:""}${bsOf(p)?`<small class="bsl">${fmtBs(bsOf(p))}</small>`:""}</span>`;
     li.querySelector(".n").textContent = p[0];
     li.querySelector(".c").textContent = p[2] + (p[1] ? " · " + p[1].split("|")[0] : "");
+    const plus = document.createElement("button"); plus.type = "button"; plus.className = "plus"; plus.dataset.k = keyOf(p);
+    plus.setAttribute("aria-label", "Agregar al pedido"); plus.textContent = "+";
+    if(CART[keyOf(p)]) { plus.classList.add("on"); plus.textContent = CART[keyOf(p)].q; }
+    plus.onclick = e => { e.stopPropagation(); addToCart(p); };
+    li.appendChild(plus);
     const pick = () => { show(p); $("tag").scrollIntoView({behavior:"smooth",block:"center"}); };
     li.onclick = pick; li.onkeydown = e => { if(e.key==="Enter") pick(); };
     ul.appendChild(li);
@@ -257,8 +304,84 @@ async function loadProducts(){
   const ej = P.find(p => /chibi death note/i.test(p[0])) || P[0];
   show(ej); status("Ejemplo: así se ve el precio de un producto.");
 }
+
+// ---------- pedido por WhatsApp ----------
+const WA = "584246591436";
+const keyOf = p => p[2] + "|" + (p[1]||"").split("|")[0];
+let CART = {};
+try{ CART = JSON.parse(localStorage.getItem("pedido") || "{}") || {}; }catch(e){ CART = {}; }
+const saveCart = () => { try{ localStorage.setItem("pedido", JSON.stringify(CART)); }catch(e){} };
+const cartCount = () => Object.values(CART).reduce((a,i) => a + i.q, 0);
+function refreshPrices(){
+  // actualiza precios guardados con los de hoy y quita lo que ya no está
+  if(!P.length) return;
+  const m = new Map(P.map(p => [keyOf(p), p]));
+  for(const k of Object.keys(CART)){ const p = m.get(k); if(!p) delete CART[k]; else CART[k] = {p, q: CART[k].q}; }
+  saveCart();
+}
+function paintAdd(p){
+  const b = $("addTag"); if(!b) return; const it = CART[keyOf(p)];
+  b.classList.toggle("on", !!it);
+  b.textContent = it ? "✓ En tu pedido (" + it.q + ") · agregar otro" : "+ Agregar al pedido";
+}
+function addToCart(p, d = 1){
+  const k = keyOf(p); const q = (CART[k] ? CART[k].q : 0) + d;
+  if(q <= 0) delete CART[k]; else CART[k] = {p, q: Math.min(q, 99)};
+  saveCart(); paintCart();
+  if(d > 0 && !$("cart").hidden) return;
+  if(d > 0) status("Agregado a tu pedido: " + p[0]);
+}
+function totals(){
+  let reg = 0, dv = 0, hasDiv = false;
+  for(const {p,q} of Object.values(CART)){ reg += p[3]*q; dv += (p[4] ?? p[3])*q; if(p[4] != null) hasDiv = true; }
+  return {reg, dv, hasDiv};
+}
+const round2 = n => Math.round(n*100)/100;
+function paintCart(){
+  const n = cartCount();
+  $("cartbar").hidden = n === 0; document.body.classList.toggle("hascart", n > 0);
+  const t = totals();
+  $("cartTxt").textContent = "Ver mi pedido (" + n + ") · " + fmt(round2(t.reg));
+  if(current) paintAdd(current);
+  document.querySelectorAll(".plus").forEach(b => { const it = CART[b.dataset.k]; b.classList.toggle("on", !!it); b.textContent = it ? it.q : "+"; });
+  const ul = $("items"); ul.innerHTML = "";
+  for(const [k,{p,q}] of Object.entries(CART)){
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="n"></span><span class="m"></span><span class="q"><button type="button" aria-label="Quitar uno">−</button><span>${q}</span><button type="button" aria-label="Agregar uno">+</button></span>`;
+    li.querySelector(".n").textContent = p[0];
+    li.querySelector(".m").textContent = fmt(p[3]) + (p[4] != null ? " · " + fmt(p[4]) + " divisas" : "") + " c/u · " + p[2];
+    const [menos, mas] = li.querySelectorAll("button");
+    menos.onclick = () => addToCart(p, -1); mas.onclick = () => addToCart(p, 1);
+    ul.appendChild(li);
+  }
+  const bs = TASA ? `<small>${fmtBs(t.reg*TASA)} a tasa BCV</small>` : "";
+  $("tot").innerHTML = n ? `<span>Total: ${fmt(round2(t.reg))}</span>${t.hasDiv ? `<span class="dv">En divisas: ${fmt(round2(t.dv))}</span>` : ""}${bs}` : "<small>Tu pedido está vacío.</small>";
+  $("enviar").disabled = n === 0;
+  if(n === 0 && !$("cart").hidden) closeCart();
+}
+function openCart(){ $("cart").hidden = false; document.body.style.overflow = "hidden"; $("cerrar").focus(); }
+function closeCart(){ $("cart").hidden = true; document.body.style.overflow = ""; }
+$("verPedido").onclick = openCart;
+$("cerrar").onclick = closeCart;
+$("cart").addEventListener("click", e => { if(e.target === $("cart")) closeCart(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("cart").hidden) closeCart(); });
+$("vaciar").onclick = () => { CART = {}; saveCart(); paintCart(); };
+try{ $("cliente").value = localStorage.getItem("cliente") || ""; }catch(e){}
+$("enviar").onclick = () => {
+  const name = $("cliente").value.trim();
+  try{ localStorage.setItem("cliente", name); }catch(e){}
+  const t = totals(); const lines = ["¡Hola, La Vitrina! Quiero pedir:", ""];
+  for(const {p,q} of Object.values(CART)){
+    const code = (p[1]||"").split("|")[0];
+    lines.push(`• ${q} x ${p[0]}${code ? " (" + code + ")" : ""} — ${fmt(p[3])}${p[4] != null ? " / " + fmt(p[4]) + " divisas" : ""} c/u`);
+  }
+  lines.push("", "Total: " + fmt(round2(t.reg)) + (t.hasDiv ? " · en divisas: " + fmt(round2(t.dv)) : ""));
+  if(TASA) lines.push("En bolívares (BCV): " + fmtBs(t.reg*TASA));
+  if(name) lines.push("", "Mi nombre: " + name);
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+};
 renderList(P);
-loadProducts();
+loadProducts().then(() => { refreshPrices(); paintCart(); });
 </script>
 
 </body></html>
