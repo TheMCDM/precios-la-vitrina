@@ -90,6 +90,8 @@ footer{font-size:12px;color:var(--muted);text-align:center}
 .moni svg{overflow:visible}
 .moni-body,.moni-arm,.moni-eyes{transform-box:fill-box;transform-origin:center}
 .moni-arm{transform-origin:0% 100%;opacity:0}
+.moni-heart,.moni-z{opacity:0;transform-box:fill-box;transform-origin:center}
+.moni-el,.moni-er{transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference){
   .moni-body{animation:moniIdle 2.4s ease-in-out infinite}
   @keyframes moniIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
@@ -103,6 +105,26 @@ footer{font-size:12px;color:var(--muted);text-align:center}
   @keyframes moniWave{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-25deg)}50%{transform:rotate(15deg)}}
   .moni.wave .moni-body{animation:moniTilt 1.1s ease-in-out}
   @keyframes moniTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+  .moni.flip .moni-body{animation:moniFlip .8s cubic-bezier(.4,1.4,.5,1)}
+  @keyframes moniFlip{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
+  .moni.dance .moni-body{animation:moniDance 1s ease-in-out}
+  @keyframes moniDance{0%,100%{transform:rotate(0)}15%{transform:rotate(-15deg) translateX(-1px)}30%{transform:rotate(15deg) translateX(1px)}45%{transform:rotate(-15deg)}60%{transform:rotate(15deg)}80%{transform:rotate(-8deg)}}
+  .moni.roll .moni-body{animation:moniRoll 1.4s ease-in-out}
+  @keyframes moniRoll{0%{transform:translateX(0) rotate(0)}40%{transform:translateX(14px) rotate(360deg)}60%{transform:translateX(14px) rotate(360deg)}100%{transform:translateX(0) rotate(0)}}
+  .moni.puff .moni-body{animation:moniPuff .7s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes moniPuff{0%,100%{transform:scale(1)}40%{transform:scale(1.4)}70%{transform:scale(.9)}}
+  .moni.wink .moni-er{animation:moniWink .8s ease-in-out}
+  @keyframes moniWink{0%,100%{transform:scaleY(1)}20%,70%{transform:scaleY(.1)}}
+  .moni.wink .moni-body{animation:moniTilt .8s ease-in-out}
+  .moni.love .moni-heart{animation:moniHeart 1.2s ease-out}
+  @keyframes moniHeart{0%{opacity:0;transform:translateY(4px) scale(.4)}25%{opacity:1;transform:translateY(-2px) scale(1.1)}100%{opacity:0;transform:translateY(-14px) scale(.8)}}
+  .moni.love .moni-body{animation:moniPuff .6s ease-in-out}
+  .moni.sleep .moni-z{animation:moniZ 1.6s ease-out}
+  @keyframes moniZ{0%{opacity:0;transform:translate(0,4px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(6px,-10px) scale(1.3)}}
+  .moni.sleep .moni-eyes{animation:moniSleep 1.6s ease-in-out}
+  @keyframes moniSleep{0%,100%{transform:scaleY(1)}15%,85%{transform:scaleY(.12)}}
+  .moni.sleep .moni-body{animation:moniNod 1.6s ease-in-out}
+  @keyframes moniNod{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(10deg) translateY(1px)}}
 }
 .tasa{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;align-self:flex-start;font-variant-numeric:tabular-nums}
 .price.bs{grid-column:1 / -1;background:var(--bg);border:1px dashed var(--line);flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -163,7 +185,7 @@ footer{font-size:12px;color:var(--muted);text-align:center}
     <img class="logo" src="logo.png" alt="La Vitrina" width="96" height="96">
     <span class="eyebrow">La Vitrina · Arte y Regalos</span>
     <h1>¿Cuánto cuesta?</h1>
-    <div class="tasarow"><p class="tasa" id="tasa">Cargando tasa BCV…</p><span class="moni" id="moni" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26"><g class="moni-body"><ellipse cx="20" cy="37" rx="9" ry="2" fill="rgba(0,0,0,.12)" class="moni-sh"/><circle cx="20" cy="19" r="14" fill="#f7c948" stroke="#d89b1d" stroke-width="2.5"/><circle cx="20" cy="19" r="10" fill="none" stroke="#fbe08a" stroke-width="1.5"/><g class="moni-eyes"><ellipse cx="15.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/><ellipse cx="24.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/></g><circle cx="12.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><circle cx="27.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><path d="M17 22.5q3 3 6 0" fill="none" stroke="#3a2a10" stroke-width="1.6" stroke-linecap="round"/><path class="moni-arm" d="M33 17q4-3 4-7" fill="none" stroke="#d89b1d" stroke-width="2.5" stroke-linecap="round"/></g></svg></span></div>
+    <div class="tasarow"><p class="tasa" id="tasa">Cargando tasa BCV…</p><span class="moni" id="moni" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26"><ellipse cx="20" cy="37" rx="9" ry="2" fill="rgba(0,0,0,.12)" class="moni-sh"/><g class="moni-body"><circle cx="20" cy="19" r="14" fill="#f7c948" stroke="#d89b1d" stroke-width="2.5"/><circle cx="20" cy="19" r="10" fill="none" stroke="#fbe08a" stroke-width="1.5"/><g class="moni-eyes"><ellipse class="moni-el" cx="15.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/><ellipse class="moni-er" cx="24.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/></g><circle cx="12.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><circle cx="27.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><path d="M17 22.5q3 3 6 0" fill="none" stroke="#3a2a10" stroke-width="1.6" stroke-linecap="round"/><path class="moni-heart" d="M20 6c-1.5-2.5-5-1.5-5 1 0 2.5 5 5 5 5s5-2.5 5-5c0-2.5-3.5-3.5-5-1z" fill="#ff5c8a"/><text class="moni-z" x="30" y="8" font-size="8" font-weight="700" fill="#8a7fb0">z</text><path class="moni-arm" d="M33 17q4-3 4-7" fill="none" stroke="#d89b1d" stroke-width="2.5" stroke-linecap="round"/></g></svg></span></div>
     <a class="web" href="https://themcdm.github.io/Lavitrina.github.io/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg>Visita nuestra página</a>
     <p class="lead">Apunta la cámara al código de barras de la etiqueta y te mostramos el precio.</p>
   </header>
@@ -442,11 +464,13 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // monedita animada al lado de la tasa: de vez en cuando salta, gira o saluda
 (function(){
   const m = $("moni"); if(!m || calm) return;
-  const acts = ["jump","spin","wave"];
+  const acts = ["jump","spin","wave","flip","dance","roll","puff","wink","love","sleep"];
+  let last = "";
+  const pick = () => { let a; do { a = acts[Math.floor(Math.random()*acts.length)]; } while(a === last); last = a; return a; };
   const play = a => { m.classList.remove(...acts); void m.offsetWidth; m.classList.add(a); };
-  m.addEventListener("click", () => play(acts[Math.floor(Math.random()*acts.length)]));
+  m.addEventListener("click", () => play(pick()));
   m.style.cursor = "pointer"; m.removeAttribute("aria-hidden"); m.setAttribute("role","img"); m.setAttribute("aria-label","Monedita");
-  const loop = () => { if(!document.hidden) play(acts[Math.floor(Math.random()*acts.length)]); setTimeout(loop, 5000 + Math.random()*4000); };
+  const loop = () => { if(!document.hidden) play(pick()); setTimeout(loop, 5000 + Math.random()*4000); };
   setTimeout(loop, 2500);
 })();
 let lastTap = null;
