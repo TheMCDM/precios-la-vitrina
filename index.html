@@ -375,7 +375,7 @@ async function loadProducts(){
   P = [...shuffle(all.filter(p => fotoOf(p))), ...shuffle(all.filter(p => !fotoOf(p)))];
   indexCodes(); fillFilters(); applyFilters();
   if(!P.length){ status("No se pudieron cargar los productos. Intenta de nuevo en un momento.", true); return; }
-  const ej = P.find(p => /chibi death note/i.test(p[0])) || P[0];
+  const conFoto = P.filter(p => fotoOf(p)); const ej = conFoto.length ? conFoto[Math.floor(Math.random() * conFoto.length)] : P[0];
   show(ej); status("Ejemplo: así se ve el precio de un producto.");
 }
 
