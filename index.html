@@ -86,7 +86,7 @@ body.hascart .wrap{padding-bottom:110px}
 footer{font-size:12px;color:var(--muted);text-align:center}
 #reader{display:none}
 .tasarow{display:flex;align-items:center;gap:6px}
-.moni{display:inline-flex;width:26px;height:26px;flex:none}
+.moni{display:inline-flex;width:26px;height:26px;flex:none;padding:9px;margin:-9px;box-sizing:content-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
 .moni svg{overflow:visible}
 .moni-body,.moni-arm,.moni-eyes{transform-box:fill-box;transform-origin:center}
 .moni-arm{transform-origin:0% 100%;opacity:0}
@@ -97,6 +97,8 @@ footer{font-size:12px;color:var(--muted);text-align:center}
   @keyframes moniIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
   .moni-eyes{animation:moniBlink 4.5s infinite}
   @keyframes moniBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+}
+/* las animaciones al tocarla corren siempre: las pide la persona */
   .moni.jump .moni-body{animation:moniJump .7s cubic-bezier(.3,1.5,.5,1)}
   @keyframes moniJump{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(1px) scale(1.1,.9)}50%{transform:translateY(-9px) scale(.95,1.05)}80%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
   .moni.spin .moni-body{animation:moniSpin .9s ease-in-out}
@@ -125,7 +127,6 @@ footer{font-size:12px;color:var(--muted);text-align:center}
   @keyframes moniSleep{0%,100%{transform:scaleY(1)}15%,85%{transform:scaleY(.12)}}
   .moni.sleep .moni-body{animation:moniNod 1.6s ease-in-out}
   @keyframes moniNod{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(10deg) translateY(1px)}}
-}
 .tasa{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;align-self:flex-start;font-variant-numeric:tabular-nums}
 .price.bs{grid-column:1 / -1;background:var(--bg);border:1px dashed var(--line);flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .price.bs .amt{font-size:24px;color:var(--ink)}
@@ -463,15 +464,15 @@ function paintAdd(p, t = $("tag")){
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // monedita animada al lado de la tasa: de vez en cuando salta, gira o saluda
 (function(){
-  const m = $("moni"); if(!m || calm) return;
+  const m = $("moni"); if(!m) return;
   const acts = ["jump","spin","wave","flip","dance","roll","puff","wink","love","sleep"];
   let last = "";
   const pick = () => { let a; do { a = acts[Math.floor(Math.random()*acts.length)]; } while(a === last); last = a; return a; };
   const play = a => { m.classList.remove(...acts); void m.offsetWidth; m.classList.add(a); };
-  m.addEventListener("click", () => play(pick()));
+  m.addEventListener("click", e => { e.stopPropagation(); play(pick()); });
   m.style.cursor = "pointer"; m.removeAttribute("aria-hidden"); m.setAttribute("role","img"); m.setAttribute("aria-label","Monedita");
   const loop = () => { if(!document.hidden) play(pick()); setTimeout(loop, 5000 + Math.random()*4000); };
-  setTimeout(loop, 2500);
+  if(!calm) setTimeout(loop, 2500);
 })();
 let lastTap = null;
 document.addEventListener("pointerdown", e => { lastTap = e.target; }, true);
