@@ -99,6 +99,11 @@ footer{font-size:12px;color:var(--muted);text-align:center}
   @keyframes moniBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 }
 /* las animaciones al tocarla corren siempre: las pide la persona */
+.moni-dab{opacity:0}
+  .moni.dab .moni-dab{animation:moniDabArms 1.3s ease-in-out}
+  @keyframes moniDabArms{0%,8%{opacity:0}15%,80%{opacity:1}90%,100%{opacity:0}}
+  .moni.dab .moni-body{animation:moniDab 1.3s cubic-bezier(.3,1.4,.5,1)}
+  @keyframes moniDab{0%{transform:rotate(0)}15%,80%{transform:rotate(-22deg) translateY(1px)}100%{transform:rotate(0)}}
 .moni-67{opacity:0}
 .moni-hl,.moni-hr,.moni-6,.moni-7{transform-box:fill-box;transform-origin:center;opacity:0}
   .moni.sixseven .moni-67{opacity:1}
@@ -198,7 +203,7 @@ footer{font-size:12px;color:var(--muted);text-align:center}
     <img class="logo" src="logo.png" alt="La Vitrina" width="96" height="96">
     <span class="eyebrow">La Vitrina · Arte y Regalos</span>
     <h1>¿Cuánto cuesta?</h1>
-    <div class="tasarow"><p class="tasa" id="tasa">Cargando tasa BCV…</p><span class="moni" id="moni" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26"><ellipse cx="20" cy="37" rx="9" ry="2" fill="rgba(0,0,0,.12)" class="moni-sh"/><g class="moni-body"><circle cx="20" cy="19" r="14" fill="#f7c948" stroke="#d89b1d" stroke-width="2.5"/><circle cx="20" cy="19" r="10" fill="none" stroke="#fbe08a" stroke-width="1.5"/><text x="20" y="13.2" text-anchor="middle" font-size="6.2" font-weight="800" fill="#c4861a" font-family="system-ui,sans-serif">Bs</text><g class="moni-eyes"><ellipse class="moni-el" cx="15.5" cy="18.5" rx="1.8" ry="2.3" fill="#3a2a10"/><ellipse class="moni-er" cx="24.5" cy="18.5" rx="1.8" ry="2.3" fill="#3a2a10"/></g><circle cx="12.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><circle cx="27.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><path d="M17 22.5q3 3 6 0" fill="none" stroke="#3a2a10" stroke-width="1.6" stroke-linecap="round"/><path class="moni-heart" d="M20 6c-1.5-2.5-5-1.5-5 1 0 2.5 5 5 5 5s5-2.5 5-5c0-2.5-3.5-3.5-5-1z" fill="#ff5c8a"/><text class="moni-z" x="30" y="8" font-size="8" font-weight="700" fill="#8a7fb0">z</text><g class="moni-67"><g class="moni-hl"><path d="M1 26q0-3 3-3h4q1 0 1 1.5t-1 1.5h-1v2q0 2-2 2h-2q-2 0-2-2z" fill="#f7c948" stroke="#d89b1d" stroke-width="1.5"/></g><g class="moni-hr"><path d="M39 26q0-3-3-3h-4q-1 0-1 1.5t1 1.5h1v2q0 2 2 2h2q2 0 2-2z" fill="#f7c948" stroke="#d89b1d" stroke-width="1.5"/></g><text class="moni-6" x="2" y="8" font-size="10" font-weight="800" fill="#ff5c8a">6</text><text class="moni-7" x="31" y="8" font-size="10" font-weight="800" fill="#4c8dff">7</text></g><path class="moni-arm" d="M33 17q4-3 4-7" fill="none" stroke="#d89b1d" stroke-width="2.5" stroke-linecap="round"/></g></svg></span></div>
+    <div class="tasarow"><p class="tasa" id="tasa">Cargando tasa BCV…</p><span class="moni" id="moni" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26"><ellipse cx="20" cy="37" rx="9" ry="2" fill="rgba(0,0,0,.12)" class="moni-sh"/><g class="moni-body"><circle cx="20" cy="19" r="14" fill="#f7c948" stroke="#d89b1d" stroke-width="2.5"/><circle cx="20" cy="19" r="10" fill="none" stroke="#fbe08a" stroke-width="1.5"/><g class="moni-eyes"><ellipse class="moni-el" cx="15.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/><ellipse class="moni-er" cx="24.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/></g><circle cx="12.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><circle cx="27.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><path d="M17 22.5q3 3 6 0" fill="none" stroke="#3a2a10" stroke-width="1.6" stroke-linecap="round"/><path class="moni-heart" d="M20 6c-1.5-2.5-5-1.5-5 1 0 2.5 5 5 5 5s5-2.5 5-5c0-2.5-3.5-3.5-5-1z" fill="#ff5c8a"/><text class="moni-z" x="30" y="8" font-size="8" font-weight="700" fill="#8a7fb0">z</text><g class="moni-67"><g class="moni-hl"><path d="M1 26q0-3 3-3h4q1 0 1 1.5t-1 1.5h-1v2q0 2-2 2h-2q-2 0-2-2z" fill="#f7c948" stroke="#d89b1d" stroke-width="1.5"/></g><g class="moni-hr"><path d="M39 26q0-3-3-3h-4q-1 0-1 1.5t1 1.5h1v2q0 2 2 2h2q2 0 2-2z" fill="#f7c948" stroke="#d89b1d" stroke-width="1.5"/></g><text class="moni-6" x="2" y="8" font-size="10" font-weight="800" fill="#ff5c8a">6</text><text class="moni-7" x="31" y="8" font-size="10" font-weight="800" fill="#4c8dff">7</text></g><g class="moni-dab"><path d="M31 15L40 5" fill="none" stroke="#d89b1d" stroke-width="3" stroke-linecap="round"/><path d="M8 24L13 14L25 16" fill="none" stroke="#d89b1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><path class="moni-arm" d="M33 17q4-3 4-7" fill="none" stroke="#d89b1d" stroke-width="2.5" stroke-linecap="round"/></g></svg></span></div>
     <a class="web" href="https://themcdm.github.io/Lavitrina.github.io/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg>Visita nuestra página</a>
     <p class="lead">Apunta la cámara al código de barras de la etiqueta y te mostramos el precio.</p>
   </header>
@@ -477,7 +482,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // monedita animada al lado de la tasa: de vez en cuando salta, gira o saluda
 (function(){
   const m = $("moni"); if(!m) return;
-  const acts = ["jump","spin","wave","flip","dance","roll","puff","wink","love","sleep","sixseven"];
+  const acts = ["jump","spin","wave","flip","dance","roll","puff","wink","love","sleep","sixseven","dab"];
   let last = "";
   const pick = () => { let a; do { a = acts[Math.floor(Math.random()*acts.length)]; } while(a === last); last = a; return a; };
   const play = a => { m.classList.remove(...acts); void m.offsetWidth; m.classList.add(a); };
