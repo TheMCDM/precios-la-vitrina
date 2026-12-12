@@ -111,7 +111,27 @@ footer{font-size:12px;color:var(--muted);text-align:center}
 #cam{border-radius:16px;overflow:hidden;border:2px solid var(--ink);background:#000}
 #cam video{width:100%!important;display:block}
 .link{align-self:center;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
-@media (prefers-reduced-motion:no-preference){.tag{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-6px) rotate(-1deg)}to{transform:none}}}
+@media (prefers-reduced-motion:no-preference){.tag{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-6px) rotate(-1deg)}to{transform:none}}
+  .list li{transition:background .2s}
+  .list li:active{transform:scale(.985)}
+  .plus,.add,.btn,.pager button,.items .q button{transition:transform .12s ease}
+  .plus:active,.add:active,.btn:active,.pager button:active,.items .q button:active{transform:scale(.9)}
+  .pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+  .bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.08) rotate(-2deg)}60%{transform:scale(.97) rotate(1deg)}100%{transform:none}}
+  .cartbar:not([hidden]){animation:rise .35s ease-out}
+  @keyframes rise{from{transform:translateY(100%)}to{transform:none}}
+  .cart:not([hidden]){animation:fade .2s ease-out}
+  .cart:not([hidden]) .sheet{animation:sheet .3s cubic-bezier(.2,.9,.3,1)}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes sheet{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
+  .list li.enter{animation:enter .3s ease-out both}
+  @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+.fly{position:fixed;z-index:60;pointer-events:none;border-radius:12px;object-fit:cover;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .6s cubic-bezier(.5,-.3,.7,1),opacity .6s ease-in}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:55;background:var(--ink);color:var(--bg);font:700 14px var(--body);padding:10px 16px;border-radius:999px;max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 .web{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;font-weight:700;color:var(--sakura);background:var(--sakura-soft);border-radius:999px;padding:5px 12px;text-decoration:none}
 .web svg{width:15px;height:15px}
 .btn.ghost{background:transparent;color:var(--sakura);border:2px solid var(--sakura);font-size:16px;padding:14px 18px;text-decoration:none;box-sizing:border-box}
@@ -232,7 +252,7 @@ function renderList(items, keepPage){
   if(items){ VIEW = items; if(!keepPage) PG = 0; }
   const pages = Math.max(1, Math.ceil(VIEW.length / PAGE)); PG = Math.max(0, Math.min(PG, pages - 1));
   const ul = $("lista"); ul.innerHTML = "";
-  VIEW.slice(PG*PAGE, PG*PAGE + PAGE).forEach(p => {
+  VIEW.slice(PG*PAGE, PG*PAGE + PAGE).forEach((p, i) => {
     const li = document.createElement("li"); li.tabIndex = 0;
     const foto = fotoOf(p);
     li.innerHTML = (foto ? `<img class="th" src="${foto}" alt="" loading="lazy">` : `<span class="th none">${NOFOTO}</span>`) + `<span class="n"></span><span class="c"></span><span class="p">${fmt(p[3])}${p[4]!=null?`<small>${fmt(p[4])} divisas</small>`:""}${bsOf(p)?`<small class="bsl">${fmtBs(bsOf(p))}</small>`:""}</span>`;
@@ -245,6 +265,7 @@ function renderList(items, keepPage){
     li.appendChild(plus);
     const pick = () => openVer(p);
     li.onclick = pick; li.onkeydown = e => { if(e.key==="Enter") pick(); };
+    if(!calm){ li.classList.add("enter"); li.style.animationDelay = Math.min(i, 10) * 25 + "ms"; }
     ul.appendChild(li);
   });
   $("pager").hidden = pages <= 1;
@@ -398,10 +419,42 @@ function paintAdd(p, t = $("tag")){
   b.classList.toggle("on", !!it);
   b.textContent = it ? "✓ En tu pedido (" + it.q + ") · agregar otro" : "+ Agregar al pedido";
 }
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lastTap = null;
+document.addEventListener("pointerdown", e => { lastTap = e.target; }, true);
+function replay(el, cls){ if(!el || calm) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+let toastT;
+function toast(txt){
+  let t = $("toast"); if(!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.textContent = txt; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1600);
+}
+function flyToCart(src){
+  if(calm || !src) return;
+  const target = $("verPedido"); if(!target || $("cartbar").hidden) return;
+  const a = src.getBoundingClientRect(), b = target.getBoundingClientRect();
+  if(!a.width) return;
+  const size = Math.min(72, a.width), img = document.createElement("img");
+  img.src = src.currentSrc || src.src; img.className = "fly"; img.alt = "";
+  Object.assign(img.style, {width: size+"px", height: size+"px", left: (a.left + a.width/2 - size/2)+"px", top: (a.top + a.height/2 - size/2)+"px"});
+  document.body.appendChild(img);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const dx = (b.left + 40) - (a.left + a.width/2), dy = (b.top + b.height/2) - (a.top + a.height/2);
+    img.style.transform = `translate(${dx}px,${dy}px) scale(.25)`; img.style.opacity = ".3";
+  }));
+  setTimeout(() => img.remove(), 650);
+}
 function addToCart(p, d = 1){
   const k = keyOf(p); const q = (CART[k] ? CART[k].q : 0) + d;
   if(q <= 0) delete CART[k]; else CART[k] = {p, q: Math.min(q, 99)};
   saveCart(); paintCart();
+  if(d > 0){
+    const from = lastTap && lastTap.closest ? lastTap.closest("li, .tag") : null;
+    const pic = from ? from.querySelector("img.th, img.tag-photo") : null;
+    flyToCart(pic);
+    replay(lastTap && lastTap.closest ? lastTap.closest(".plus, .add") : null, "pop");
+    setTimeout(() => replay($("verPedido"), "bump"), pic && !calm ? 520 : 0);
+    if($("cart").hidden) toast("✓ Agregado: " + p[0]);
+  }
   if(d > 0 && !$("cart").hidden) return;
   if(d > 0) status("Agregado a tu pedido: " + p[0]);
 }
