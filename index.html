@@ -97,6 +97,10 @@ footer{font-size:12px;color:var(--muted);text-align:center}
 .list .n,.list .c{grid-column:2}
 .list .p{grid-column:3}
 .list .plus{grid-column:4}
+.verbar{display:flex;justify-content:flex-end;margin:-6px -4px -6px 0}
+#verTag{border:0;padding:0}
+#verTag::before{display:none}
+#cart{z-index:40}
 /* filtros y páginas */
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
 .filters select{width:100%;min-width:0;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;padding:10px;font:500 15px var(--body);background:var(--surface);color:var(--ink)}
@@ -164,6 +168,12 @@ footer{font-size:12px;color:var(--muted);text-align:center}
 <div class="cartbar" id="cartbar" hidden>
   <button class="btn" id="verPedido" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg><span id="cartTxt">Mi pedido</span></button>
 </div>
+<div class="cart" id="ver" hidden role="dialog" aria-modal="true" aria-label="Producto">
+  <div class="sheet">
+    <div class="verbar"><button class="x" id="cerrarVer" type="button" aria-label="Cerrar">×</button></div>
+    <article class="tag" id="verTag"></article>
+  </div>
+</div>
 <div class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
   <div class="sheet">
     <h2><span id="cartTitle">Mi pedido</span><button class="x" id="cerrar" type="button" aria-label="Cerrar">×</button></h2>
@@ -184,7 +194,7 @@ const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 const cleanName = n => cap(n.replace(/\s*#manuel\s*/i, " ").replace(/\s+/g, " ").trim());
 const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const fmt = n => "Ref " + (Number.isInteger(n) ? n : n.toFixed(2).replace(".",","));
-let TASA = null, TASA_FECHA = null, current = null;
+let TASA = null, TASA_FECHA = null, current = null, viewing = null;
 const bsOf = p => TASA ? (p[6] || p[3]) * TASA : null;
 const fmtBs = n => "Bs " + n.toLocaleString("es-VE",{minimumFractionDigits:2,maximumFractionDigits:2});
 let byCode = new Map();
@@ -195,21 +205,21 @@ function indexCodes(){ byCode = new Map(); P.forEach(p => (p[1]||"").split("|").
 const $ = id => document.getElementById(id);
 const status = (t, err) => { $("status").textContent = t; $("status").className = "status" + (err ? " err" : ""); };
 
-function show(p){
-  const t = $("tag");
+function show(p, t = $("tag")){
+  const main = t === $("tag");
   const div = p[4] != null
     ? `<div class="price reg"><span class="lbl">Precio</span><span class="amt">${fmt(p[3])}</span></div>
        <div class="price div"><span class="lbl">En divisas</span><span class="amt">${fmt(p[4])}</span></div>`
     : `<div class="price reg single"><span class="lbl">Precio</span><span class="amt">${fmt(p[3])}</span></div>`;
-  current = p;
+  if(main) current = p; else viewing = p;
   const bs = bsOf(p);
   const bsBox = bs ? `<div class="price bs"><span class="lbl">En bolívares (BCV)</span><span class="amt">${fmtBs(bs)}</span></div>` : "";
   const foto = fotoOf(p);
   t.innerHTML = (foto ? `<img class="tag-photo" src="${foto}" alt="">` : "") + `<h2 class="tag-name"></h2><p class="tag-meta"></p><div class="prices">${div}${bsBox}</div>
     <p class="note">${p[4] != null ? "Pagando en divisas ahorras " + fmt(p[3]-p[4]) + "." : "Precio único."}</p>
-    <button class="add" type="button" id="addTag"></button>`;
-  paintAdd(p);
-  $("addTag").onclick = () => { addToCart(p); };
+    <button class="add" type="button"></button>`;
+  paintAdd(p, t);
+  t.querySelector(".add").onclick = () => { addToCart(p); };
   t.querySelector(".tag-name").textContent = p[0];
   t.querySelector(".tag-meta").textContent = p[2] + (p[5] ? " · " + p[5] : "") + (p[1] ? " · " + p[1].split("|")[0] : "");
   t.style.animation = "none"; t.offsetHeight; t.style.animation = "";
@@ -233,7 +243,7 @@ function renderList(items, keepPage){
     if(CART[keyOf(p)]) { plus.classList.add("on"); plus.textContent = CART[keyOf(p)].q; }
     plus.onclick = e => { e.stopPropagation(); addToCart(p); };
     li.appendChild(plus);
-    const pick = () => { show(p); $("tag").scrollIntoView({behavior:"smooth",block:"center"}); };
+    const pick = () => openVer(p);
     li.onclick = pick; li.onkeydown = e => { if(e.key==="Enter") pick(); };
     ul.appendChild(li);
   });
@@ -327,6 +337,7 @@ async function loadTasa(){
   }
   renderList(null, true);
   if(current) show(current);
+  if(viewing && !$("ver").hidden) show(viewing, $("verTag"));
 }
 loadTasa();
 let cam=null, on=false;
@@ -382,8 +393,8 @@ function refreshPrices(){
   for(const k of Object.keys(CART)){ const p = m.get(k); if(!p) delete CART[k]; else CART[k] = {p, q: CART[k].q}; }
   saveCart();
 }
-function paintAdd(p){
-  const b = $("addTag"); if(!b) return; const it = CART[keyOf(p)];
+function paintAdd(p, t = $("tag")){
+  const b = t.querySelector(".add"); if(!b) return; const it = CART[keyOf(p)];
   b.classList.toggle("on", !!it);
   b.textContent = it ? "✓ En tu pedido (" + it.q + ") · agregar otro" : "+ Agregar al pedido";
 }
@@ -406,6 +417,7 @@ function paintCart(){
   const t = totals();
   $("cartTxt").textContent = "Ver mi pedido (" + n + ") · " + fmt(round2(t.reg));
   if(current) paintAdd(current);
+  if(viewing && !$("ver").hidden) paintAdd(viewing, $("verTag"));
   document.querySelectorAll(".plus").forEach(b => { const it = CART[b.dataset.k]; b.classList.toggle("on", !!it); b.textContent = it ? it.q : "+"; });
   const ul = $("items"); ul.innerHTML = "";
   for(const [k,{p,q}] of Object.entries(CART)){
@@ -423,11 +435,24 @@ function paintCart(){
   if(n === 0 && !$("cart").hidden) closeCart();
 }
 function openCart(){ $("cart").hidden = false; document.body.style.overflow = "hidden"; $("cerrar").focus(); }
-function closeCart(){ $("cart").hidden = true; document.body.style.overflow = ""; }
+function closeCart(){ $("cart").hidden = true; if($("ver").hidden) document.body.style.overflow = ""; }
 $("verPedido").onclick = openCart;
 $("cerrar").onclick = closeCart;
 $("cart").addEventListener("click", e => { if(e.target === $("cart")) closeCart(); });
-document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("cart").hidden) closeCart(); });
+document.addEventListener("keydown", e => { if(e.key !== "Escape") return; if(!$("cart").hidden) closeCart(); else if(!$("ver").hidden) closeVer(); });
+// ventana del producto: no mueve la lista; se cierra con la X, tocando afuera o con Atrás del celular
+function openVer(p){
+  show(p, $("verTag"));
+  $("ver").hidden = false; document.body.style.overflow = "hidden";
+  $("ver").querySelector(".sheet").scrollTop = 0;
+  if(!(history.state && history.state.ver)) history.pushState({ver: 1}, "");
+  $("cerrarVer").focus({preventScroll: true});
+}
+function hideVer(){ $("ver").hidden = true; if($("cart").hidden) document.body.style.overflow = ""; }
+function closeVer(){ if(history.state && history.state.ver) history.back(); else hideVer(); }
+window.addEventListener("popstate", () => { if(!$("ver").hidden) hideVer(); });
+$("cerrarVer").onclick = closeVer;
+$("ver").addEventListener("click", e => { if(e.target === $("ver")) closeVer(); });
 $("vaciar").onclick = () => { CART = {}; saveCart(); paintCart(); };
 try{ $("cliente").value = localStorage.getItem("cliente") || ""; }catch(e){}
 $("enviar").onclick = () => {
