@@ -85,6 +85,25 @@ body.hascart .wrap{padding-bottom:110px}
 .list .p small{display:block;font-weight:500;color:var(--mint);font-size:12px}
 footer{font-size:12px;color:var(--muted);text-align:center}
 #reader{display:none}
+.tasarow{display:flex;align-items:center;gap:6px}
+.moni{display:inline-flex;width:26px;height:26px;flex:none}
+.moni svg{overflow:visible}
+.moni-body,.moni-arm,.moni-eyes{transform-box:fill-box;transform-origin:center}
+.moni-arm{transform-origin:0% 100%;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .moni-body{animation:moniIdle 2.4s ease-in-out infinite}
+  @keyframes moniIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+  .moni-eyes{animation:moniBlink 4.5s infinite}
+  @keyframes moniBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  .moni.jump .moni-body{animation:moniJump .7s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes moniJump{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(1px) scale(1.1,.9)}50%{transform:translateY(-9px) scale(.95,1.05)}80%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+  .moni.spin .moni-body{animation:moniSpin .9s ease-in-out}
+  @keyframes moniSpin{0%{transform:scaleX(1)}25%{transform:scaleX(.08)}50%{transform:scaleX(-1)}75%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+  .moni.wave .moni-arm{opacity:1;animation:moniWave 1.1s ease-in-out}
+  @keyframes moniWave{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-25deg)}50%{transform:rotate(15deg)}}
+  .moni.wave .moni-body{animation:moniTilt 1.1s ease-in-out}
+  @keyframes moniTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+}
 .tasa{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;align-self:flex-start;font-variant-numeric:tabular-nums}
 .price.bs{grid-column:1 / -1;background:var(--bg);border:1px dashed var(--line);flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .price.bs .amt{font-size:24px;color:var(--ink)}
@@ -144,7 +163,7 @@ footer{font-size:12px;color:var(--muted);text-align:center}
     <img class="logo" src="logo.png" alt="La Vitrina" width="96" height="96">
     <span class="eyebrow">La Vitrina · Arte y Regalos</span>
     <h1>¿Cuánto cuesta?</h1>
-    <p class="tasa" id="tasa">Cargando tasa BCV…</p>
+    <div class="tasarow"><p class="tasa" id="tasa">Cargando tasa BCV…</p><span class="moni" id="moni" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26"><g class="moni-body"><ellipse cx="20" cy="37" rx="9" ry="2" fill="rgba(0,0,0,.12)" class="moni-sh"/><circle cx="20" cy="19" r="14" fill="#f7c948" stroke="#d89b1d" stroke-width="2.5"/><circle cx="20" cy="19" r="10" fill="none" stroke="#fbe08a" stroke-width="1.5"/><g class="moni-eyes"><ellipse cx="15.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/><ellipse cx="24.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/></g><circle cx="12.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><circle cx="27.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><path d="M17 22.5q3 3 6 0" fill="none" stroke="#3a2a10" stroke-width="1.6" stroke-linecap="round"/><path class="moni-arm" d="M33 17q4-3 4-7" fill="none" stroke="#d89b1d" stroke-width="2.5" stroke-linecap="round"/></g></svg></span></div>
     <a class="web" href="https://themcdm.github.io/Lavitrina.github.io/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg>Visita nuestra página</a>
     <p class="lead">Apunta la cámara al código de barras de la etiqueta y te mostramos el precio.</p>
   </header>
@@ -420,6 +439,16 @@ function paintAdd(p, t = $("tag")){
   b.textContent = it ? "✓ En tu pedido (" + it.q + ") · agregar otro" : "+ Agregar al pedido";
 }
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// monedita animada al lado de la tasa: de vez en cuando salta, gira o saluda
+(function(){
+  const m = $("moni"); if(!m || calm) return;
+  const acts = ["jump","spin","wave"];
+  const play = a => { m.classList.remove(...acts); void m.offsetWidth; m.classList.add(a); };
+  m.addEventListener("click", () => play(acts[Math.floor(Math.random()*acts.length)]));
+  m.style.cursor = "pointer"; m.removeAttribute("aria-hidden"); m.setAttribute("role","img"); m.setAttribute("aria-label","Monedita");
+  const loop = () => { if(!document.hidden) play(acts[Math.floor(Math.random()*acts.length)]); setTimeout(loop, 5000 + Math.random()*4000); };
+  setTimeout(loop, 2500);
+})();
 let lastTap = null;
 document.addEventListener("pointerdown", e => { lastTap = e.target; }, true);
 function replay(el, cls){ if(!el || calm) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
