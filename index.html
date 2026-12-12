@@ -314,7 +314,10 @@ async function loadProducts(){
     }catch(e){}
   }
   try{ const fj = await (await fetch("fotos.json?" + Date.now())).json(); FOTOS = Object.fromEntries(Object.entries(fj).map(([k,v]) => [norm(k), v])); }catch(e){}
-  P = all; indexCodes(); renderList(P);
+  // orden aleatorio en cada visita: primero los que tienen foto, mezclados; luego el resto, mezclados
+  const shuffle = arr => { for(let i = arr.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  P = [...shuffle(all.filter(p => fotoOf(p))), ...shuffle(all.filter(p => !fotoOf(p)))];
+  indexCodes(); renderList(P);
   if(!P.length){ status("No se pudieron cargar los productos. Intenta de nuevo en un momento.", true); return; }
   const ej = P.find(p => /chibi death note/i.test(p[0])) || P[0];
   show(ej); status("Ejemplo: así se ve el precio de un producto.");
