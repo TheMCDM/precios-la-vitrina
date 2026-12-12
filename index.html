@@ -86,7 +86,7 @@ body.hascart .wrap{padding-bottom:110px}
 footer{font-size:12px;color:var(--muted);text-align:center}
 #reader{display:none}
 .tasarow{display:flex;align-items:center;gap:6px}
-.moni{display:inline-flex;width:26px;height:26px;flex:none;padding:9px;margin:-9px;box-sizing:content-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.moni{display:inline-flex;width:30px;height:30px;flex:none;padding:9px;margin:-9px;box-sizing:content-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
 .moni svg{overflow:visible}
 .moni-body,.moni-arm,.moni-eyes{transform-box:fill-box;transform-origin:center}
 .moni-arm{transform-origin:0% 100%;opacity:0}
@@ -100,49 +100,49 @@ footer{font-size:12px;color:var(--muted);text-align:center}
 }
 /* las animaciones al tocarla corren siempre: las pide la persona */
 .moni-dab{opacity:0}
-  .moni.dab .moni-dab{animation:moniDabArms 1.3s ease-in-out}
+  .moni.dab .moni-dab{animation:moniDabArms 2.21s ease-in-out}
   @keyframes moniDabArms{0%,8%{opacity:0}15%,80%{opacity:1}90%,100%{opacity:0}}
-  .moni.dab .moni-body{animation:moniDab 1.3s cubic-bezier(.3,1.4,.5,1)}
+  .moni.dab .moni-body{animation:moniDab 2.21s cubic-bezier(.3,1.4,.5,1)}
   @keyframes moniDab{0%{transform:rotate(0)}15%,80%{transform:rotate(-22deg) translateY(1px)}100%{transform:rotate(0)}}
 .moni-67{opacity:0}
 .moni-hl,.moni-hr,.moni-6,.moni-7{transform-box:fill-box;transform-origin:center;opacity:0}
   .moni.sixseven .moni-67{opacity:1}
-  .moni.sixseven .moni-hl{animation:moniHandA 1.6s ease-in-out}
-  .moni.sixseven .moni-hr{animation:moniHandB 1.6s ease-in-out}
+  .moni.sixseven .moni-hl{animation:moniHandA 2.72s ease-in-out}
+  .moni.sixseven .moni-hr{animation:moniHandB 2.72s ease-in-out}
   @keyframes moniHandA{0%,100%{opacity:0;transform:translateY(0)}8%,92%{opacity:1}0%,25%,50%,75%{transform:translateY(-5px)}12.5%,37.5%,62.5%,87.5%{transform:translateY(3px)}}
   @keyframes moniHandB{0%,100%{opacity:0;transform:translateY(0)}8%,92%{opacity:1}0%,25%,50%,75%{transform:translateY(3px)}12.5%,37.5%,62.5%,87.5%{transform:translateY(-5px)}}
-  .moni.sixseven .moni-6{animation:moniPop 1.6s ease-out}
-  .moni.sixseven .moni-7{animation:moniPop 1.6s ease-out .25s}
+  .moni.sixseven .moni-6{animation:moniPop 2.72s ease-out}
+  .moni.sixseven .moni-7{animation:moniPop 2.72s ease-out .42s}
   @keyframes moniPop{0%{opacity:0;transform:translateY(4px) scale(.4)}20%{opacity:1;transform:translateY(-1px) scale(1.2)}70%{opacity:1;transform:translateY(-4px) scale(1)}100%{opacity:0;transform:translateY(-8px) scale(.9)}}
-  .moni.sixseven .moni-body{animation:moniShrug 1.6s ease-in-out}
+  .moni.sixseven .moni-body{animation:moniShrug 2.72s ease-in-out}
   @keyframes moniShrug{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-  .moni.jump .moni-body{animation:moniJump .7s cubic-bezier(.3,1.5,.5,1)}
+  .moni.jump .moni-body{animation:moniJump 1.19s cubic-bezier(.3,1.5,.5,1)}
   @keyframes moniJump{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(1px) scale(1.1,.9)}50%{transform:translateY(-9px) scale(.95,1.05)}80%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
-  .moni.spin .moni-body{animation:moniSpin .9s ease-in-out}
+  .moni.spin .moni-body{animation:moniSpin 1.53s ease-in-out}
   @keyframes moniSpin{0%{transform:scaleX(1)}25%{transform:scaleX(.08)}50%{transform:scaleX(-1)}75%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
-  .moni.wave .moni-arm{opacity:1;animation:moniWave 1.1s ease-in-out}
+  .moni.wave .moni-arm{opacity:1;animation:moniWave 1.87s ease-in-out}
   @keyframes moniWave{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-25deg)}50%{transform:rotate(15deg)}}
-  .moni.wave .moni-body{animation:moniTilt 1.1s ease-in-out}
+  .moni.wave .moni-body{animation:moniTilt 1.87s ease-in-out}
   @keyframes moniTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
-  .moni.flip .moni-body{animation:moniFlip .8s cubic-bezier(.4,1.4,.5,1)}
+  .moni.flip .moni-body{animation:moniFlip 1.36s cubic-bezier(.4,1.4,.5,1)}
   @keyframes moniFlip{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
-  .moni.dance .moni-body{animation:moniDance 1s ease-in-out}
+  .moni.dance .moni-body{animation:moniDance 1.7s ease-in-out}
   @keyframes moniDance{0%,100%{transform:rotate(0)}15%{transform:rotate(-15deg) translateX(-1px)}30%{transform:rotate(15deg) translateX(1px)}45%{transform:rotate(-15deg)}60%{transform:rotate(15deg)}80%{transform:rotate(-8deg)}}
-  .moni.roll .moni-body{animation:moniRoll 1.4s ease-in-out}
+  .moni.roll .moni-body{animation:moniRoll 2.38s ease-in-out}
   @keyframes moniRoll{0%{transform:translateX(0) rotate(0)}40%{transform:translateX(14px) rotate(360deg)}60%{transform:translateX(14px) rotate(360deg)}100%{transform:translateX(0) rotate(0)}}
-  .moni.puff .moni-body{animation:moniPuff .7s cubic-bezier(.3,1.6,.5,1)}
+  .moni.puff .moni-body{animation:moniPuff 1.19s cubic-bezier(.3,1.6,.5,1)}
   @keyframes moniPuff{0%,100%{transform:scale(1)}40%{transform:scale(1.4)}70%{transform:scale(.9)}}
-  .moni.wink .moni-er{animation:moniWink .8s ease-in-out}
+  .moni.wink .moni-er{animation:moniWink 1.36s ease-in-out}
   @keyframes moniWink{0%,100%{transform:scaleY(1)}20%,70%{transform:scaleY(.1)}}
-  .moni.wink .moni-body{animation:moniTilt .8s ease-in-out}
-  .moni.love .moni-heart{animation:moniHeart 1.2s ease-out}
+  .moni.wink .moni-body{animation:moniTilt 1.36s ease-in-out}
+  .moni.love .moni-heart{animation:moniHeart 2.04s ease-out}
   @keyframes moniHeart{0%{opacity:0;transform:translateY(4px) scale(.4)}25%{opacity:1;transform:translateY(-2px) scale(1.1)}100%{opacity:0;transform:translateY(-14px) scale(.8)}}
-  .moni.love .moni-body{animation:moniPuff .6s ease-in-out}
-  .moni.sleep .moni-z{animation:moniZ 1.6s ease-out}
+  .moni.love .moni-body{animation:moniPuff 1.02s ease-in-out}
+  .moni.sleep .moni-z{animation:moniZ 2.72s ease-out}
   @keyframes moniZ{0%{opacity:0;transform:translate(0,4px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(6px,-10px) scale(1.3)}}
-  .moni.sleep .moni-eyes{animation:moniSleep 1.6s ease-in-out}
+  .moni.sleep .moni-eyes{animation:moniSleep 2.72s ease-in-out}
   @keyframes moniSleep{0%,100%{transform:scaleY(1)}15%,85%{transform:scaleY(.12)}}
-  .moni.sleep .moni-body{animation:moniNod 1.6s ease-in-out}
+  .moni.sleep .moni-body{animation:moniNod 2.72s ease-in-out}
   @keyframes moniNod{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(10deg) translateY(1px)}}
 .tasa{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;align-self:flex-start;font-variant-numeric:tabular-nums}
 .price.bs{grid-column:1 / -1;background:var(--bg);border:1px dashed var(--line);flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -170,25 +170,26 @@ footer{font-size:12px;color:var(--muted);text-align:center}
 #cam{border-radius:16px;overflow:hidden;border:2px solid var(--ink);background:#000}
 #cam video{width:100%!important;display:block}
 .link{align-self:center;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
-@media (prefers-reduced-motion:no-preference){.tag{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-6px) rotate(-1deg)}to{transform:none}}
+@media (prefers-reduced-motion:no-preference){.tag{animation:drop .55s ease-out}@keyframes drop{from{transform:translateY(-6px) rotate(-1deg)}to{transform:none}}
   .list li{transition:background .2s}
   .list li:active{transform:scale(.985)}
   .plus,.add,.btn,.pager button,.items .q button{transition:transform .12s ease}
   .plus:active,.add:active,.btn:active,.pager button:active,.items .q button:active{transform:scale(.9)}
-  .pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
-  .bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
-  @keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.08) rotate(-2deg)}60%{transform:scale(.97) rotate(1deg)}100%{transform:none}}
-  .cartbar:not([hidden]){animation:rise .35s ease-out}
+  .cartbar:not([hidden]){animation:rise .55s ease-out}
   @keyframes rise{from{transform:translateY(100%)}to{transform:none}}
   .cart:not([hidden]){animation:fade .2s ease-out}
-  .cart:not([hidden]) .sheet{animation:sheet .3s cubic-bezier(.2,.9,.3,1)}
+  .cart:not([hidden]) .sheet{animation:sheet .45s cubic-bezier(.2,.9,.3,1)}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   @keyframes sheet{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
-  .list li.enter{animation:enter .3s ease-out both}
+  .list li.enter{animation:enter .5s ease-out both}
   @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
-.fly{position:fixed;z-index:60;pointer-events:none;border-radius:12px;object-fit:cover;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .6s cubic-bezier(.5,-.3,.7,1),opacity .6s ease-in}
+/* animaciones del carrito: siempre visibles (las provoca la persona) */
+.pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.45) rotate(-6deg)}65%{transform:scale(.92) rotate(3deg)}100%{transform:scale(1)}}
+.bump{animation:bump .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}25%{transform:scale(1.15) rotate(-4deg)}50%{transform:scale(.95) rotate(3deg)}75%{transform:scale(1.05) rotate(-1deg)}100%{transform:none}}
+.fly{position:fixed;z-index:60;pointer-events:none;border-radius:12px;object-fit:cover;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform 1.1s cubic-bezier(.5,-.3,.7,1),opacity 1.1s ease-in}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:55;background:var(--ink);color:var(--bg);font:700 14px var(--body);padding:10px 16px;border-radius:999px;max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s,transform .25s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .web{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;font-weight:700;color:var(--sakura);background:var(--sakura-soft);border-radius:999px;padding:5px 12px;text-decoration:none}
@@ -203,7 +204,7 @@ footer{font-size:12px;color:var(--muted);text-align:center}
     <img class="logo" src="logo.png" alt="La Vitrina" width="96" height="96">
     <span class="eyebrow">La Vitrina · Arte y Regalos</span>
     <h1>¿Cuánto cuesta?</h1>
-    <div class="tasarow"><p class="tasa" id="tasa">Cargando tasa BCV…</p><span class="moni" id="moni" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26"><ellipse cx="20" cy="37" rx="9" ry="2" fill="rgba(0,0,0,.12)" class="moni-sh"/><g class="moni-body"><circle cx="20" cy="19" r="14" fill="#f7c948" stroke="#d89b1d" stroke-width="2.5"/><circle cx="20" cy="19" r="10" fill="none" stroke="#fbe08a" stroke-width="1.5"/><g class="moni-eyes"><ellipse class="moni-el" cx="15.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/><ellipse class="moni-er" cx="24.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/></g><circle cx="12.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><circle cx="27.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><path d="M17 22.5q3 3 6 0" fill="none" stroke="#3a2a10" stroke-width="1.6" stroke-linecap="round"/><path class="moni-heart" d="M20 6c-1.5-2.5-5-1.5-5 1 0 2.5 5 5 5 5s5-2.5 5-5c0-2.5-3.5-3.5-5-1z" fill="#ff5c8a"/><text class="moni-z" x="30" y="8" font-size="8" font-weight="700" fill="#8a7fb0">z</text><g class="moni-67"><g class="moni-hl"><path d="M1 26q0-3 3-3h4q1 0 1 1.5t-1 1.5h-1v2q0 2-2 2h-2q-2 0-2-2z" fill="#f7c948" stroke="#d89b1d" stroke-width="1.5"/></g><g class="moni-hr"><path d="M39 26q0-3-3-3h-4q-1 0-1 1.5t1 1.5h1v2q0 2 2 2h2q2 0 2-2z" fill="#f7c948" stroke="#d89b1d" stroke-width="1.5"/></g><text class="moni-6" x="2" y="8" font-size="10" font-weight="800" fill="#ff5c8a">6</text><text class="moni-7" x="31" y="8" font-size="10" font-weight="800" fill="#4c8dff">7</text></g><g class="moni-dab"><path d="M31 15L40 5" fill="none" stroke="#d89b1d" stroke-width="3" stroke-linecap="round"/><path d="M8 24L13 14L25 16" fill="none" stroke="#d89b1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><path class="moni-arm" d="M33 17q4-3 4-7" fill="none" stroke="#d89b1d" stroke-width="2.5" stroke-linecap="round"/></g></svg></span></div>
+    <div class="tasarow"><p class="tasa" id="tasa">Cargando tasa BCV…</p><span class="moni" id="moni" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30"><ellipse cx="20" cy="37" rx="9" ry="2" fill="rgba(0,0,0,.12)" class="moni-sh"/><g class="moni-body"><circle cx="20" cy="19" r="14" fill="#f7c948" stroke="#d89b1d" stroke-width="2.5"/><circle cx="20" cy="19" r="10" fill="none" stroke="#fbe08a" stroke-width="1.5"/><g class="moni-eyes"><ellipse class="moni-el" cx="15.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/><ellipse class="moni-er" cx="24.5" cy="17.5" rx="1.8" ry="2.3" fill="#3a2a10"/></g><circle cx="12.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><circle cx="27.5" cy="21.5" r="2" fill="#ff8fab" opacity=".7"/><path d="M17 22.5q3 3 6 0" fill="none" stroke="#3a2a10" stroke-width="1.6" stroke-linecap="round"/><path class="moni-heart" d="M20 6c-1.5-2.5-5-1.5-5 1 0 2.5 5 5 5 5s5-2.5 5-5c0-2.5-3.5-3.5-5-1z" fill="#ff5c8a"/><text class="moni-z" x="30" y="8" font-size="8" font-weight="700" fill="#8a7fb0">z</text><g class="moni-67"><g class="moni-hl"><path d="M1 26q0-3 3-3h4q1 0 1 1.5t-1 1.5h-1v2q0 2-2 2h-2q-2 0-2-2z" fill="#f7c948" stroke="#d89b1d" stroke-width="1.5"/></g><g class="moni-hr"><path d="M39 26q0-3-3-3h-4q-1 0-1 1.5t1 1.5h1v2q0 2 2 2h2q2 0 2-2z" fill="#f7c948" stroke="#d89b1d" stroke-width="1.5"/></g><text class="moni-6" x="2" y="8" font-size="10" font-weight="800" fill="#ff5c8a">6</text><text class="moni-7" x="31" y="8" font-size="10" font-weight="800" fill="#4c8dff">7</text></g><g class="moni-dab"><path d="M31 15L40 5" fill="none" stroke="#d89b1d" stroke-width="3" stroke-linecap="round"/><path d="M8 24L13 14L25 16" fill="none" stroke="#d89b1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><path class="moni-arm" d="M33 17q4-3 4-7" fill="none" stroke="#d89b1d" stroke-width="2.5" stroke-linecap="round"/></g></svg></span></div>
     <a class="web" href="https://themcdm.github.io/Lavitrina.github.io/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg>Visita nuestra página</a>
     <p class="lead">Apunta la cámara al código de barras de la etiqueta y te mostramos el precio.</p>
   </header>
@@ -493,14 +494,14 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 })();
 let lastTap = null;
 document.addEventListener("pointerdown", e => { lastTap = e.target; }, true);
-function replay(el, cls){ if(!el || calm) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function replay(el, cls){ if(!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 let toastT;
 function toast(txt){
   let t = $("toast"); if(!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
-  t.textContent = txt; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1600);
+  t.textContent = txt; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600);
 }
 function flyToCart(src){
-  if(calm || !src) return;
+  if(!src) return;
   const target = $("verPedido"); if(!target || $("cartbar").hidden) return;
   const a = src.getBoundingClientRect(), b = target.getBoundingClientRect();
   if(!a.width) return;
@@ -512,7 +513,7 @@ function flyToCart(src){
     const dx = (b.left + 40) - (a.left + a.width/2), dy = (b.top + b.height/2) - (a.top + a.height/2);
     img.style.transform = `translate(${dx}px,${dy}px) scale(.25)`; img.style.opacity = ".3";
   }));
-  setTimeout(() => img.remove(), 650);
+  setTimeout(() => img.remove(), 1150);
 }
 function addToCart(p, d = 1){
   const k = keyOf(p); const q = (CART[k] ? CART[k].q : 0) + d;
@@ -523,7 +524,7 @@ function addToCart(p, d = 1){
     const pic = from ? from.querySelector("img.th, img.tag-photo") : null;
     flyToCart(pic);
     replay(lastTap && lastTap.closest ? lastTap.closest(".plus, .add") : null, "pop");
-    setTimeout(() => replay($("verPedido"), "bump"), pic && !calm ? 520 : 0);
+    setTimeout(() => replay($("verPedido"), "bump"), pic ? 1000 : 0);
     if($("cart").hidden) toast("✓ Agregado: " + p[0]);
   }
   if(d > 0 && !$("cart").hidden) return;
